@@ -7,6 +7,8 @@ DEF PlayDefaultMusic EQU $219d
 DEF ReloadMapData EQU $3002
 DEF YesNoChoice EQU $3611
 DEF JoypadLowSensitivity EQU $3840
+DEF Joypad EQU $01af
+DEF JoypadBank3 EQU $402d
 DEF AddNTimes EQU $3a96
 DEF HandleMenuInput EQU $3acd
 DEF PrintText EQU $3c42

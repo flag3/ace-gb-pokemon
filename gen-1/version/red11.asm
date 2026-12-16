@@ -8,6 +8,8 @@ DEF Bankswitch EQU $360e
 DEF YesNoChoice EQU $3624
 DEF FillMemory EQU $3718
 DEF JoypadLowSensitivity EQU $3867
+DEF Joypad EQU $0153
+DEF JoypadBank3 EQU $4082
 DEF AddNTimes EQU $3abf
 DEF HandleMenuInput EQU $3af6
 DEF PrintText EQU $3c67

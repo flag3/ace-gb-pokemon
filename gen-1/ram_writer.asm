@@ -7,35 +7,24 @@ SECTION "RAMWriter", ROM0
 
 load "", wramx[$d5e9]
 HandleInput:
-    call JoypadLowSensitivity
+    call Joypad
     ldh  a,[hJoyPressed]
-    ld   bc,$0001
+    cp   $10
+    jr   c,.notDirection
     rlca
-    jr   c,.checkIfaButtonOrbButtonPressed
-    dec  bc
-    dec  bc
     rlca
-    jr   c,.checkIfaButtonOrbButtonPressed
-    ld   c,-$10
-    rlca
-    jr   c,.checkIfaButtonOrbButtonPressed
-    ld   bc,$0010
-    rlca
-    jr   c,.checkIfaButtonOrbButtonPressed
-    rlca
-    jr   c,.startButtonPressed
-    rlca
-    ret  nc
-    jp   hl
-.startButtonPressed:
-    pop  hl
-    ret
-.checkIfaButtonOrbButtonPressed:
-    ld   a,c
+    dec  a
+    xor  $50
+    dec  a
+    rra
+    sbc  a,$27
     bit  0,e
     jr   nz,.aButtonPressed
     bit  1,e
     jr   nz,.bButtonPressed
+    ld   c,a
+    sbc  a,a
+    ld   b,a
     add  hl,bc
     ret
 .aButtonPressed:
@@ -45,6 +34,15 @@ HandleInput:
 .bButtonPressed:
     add  a,h
     ld   h,a
+    ret
+.notDirection:
+    cp   $08
+    jr   nc,.startButtonPressed
+    cp   $04
+    ret  c
+    jp   hl
+.startButtonPressed:
+    pop  hl
     ret
 PrintHex:
     push af
@@ -58,6 +56,7 @@ PrintHex:
     ld   [hl+],a
     ret
 RAMWriter:
+    ASSERT @ == $d627
     ld   hl,$d000
 Display:
     call HandleInput
@@ -89,3 +88,4 @@ Display:
     ld   [wTileMap + $ab],a
     pop  hl
     jr   Display
+    ASSERT @ == $d65d
