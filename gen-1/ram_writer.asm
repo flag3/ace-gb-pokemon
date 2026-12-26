@@ -5,7 +5,7 @@ include "ram/hram.asm"
 
 SECTION "RAMWriter", ROM0
 
-load "", wramx[$d5ea]
+load "", wramx[$d5e9]
 HandleInput:
     call Joypad
     ldh  a,[hJoyPressed]
@@ -60,7 +60,7 @@ PrintHex:
     ld   [hl+],a
     ret
 RAMWriter:
-    ASSERT @ == $d62c
+    ASSERT @ == $d62b
     ld   hl,$d000
 Display:
     call HandleInput
@@ -92,4 +92,4 @@ Display:
     ld   [wTileMap + $ab],a
     pop  hl
     jr   Display
-    ASSERT @ == $d662
+    ASSERT @ == $d661
