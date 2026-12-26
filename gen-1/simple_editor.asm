@@ -18,7 +18,7 @@ Check:
     jr   nc,.minus
     db   $50
     rrca
-    jp   nc,$d62b
+    jp   nc,$d63c
     rrca
     db   $50
     ret  nc

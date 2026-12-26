@@ -46,13 +46,10 @@ Display:
     ld   a,'▶'
     ld   [wTilemap + $ab],a
     pop  hl
-    call HandleInput
-    jr   Display
-HandleInput:
+    ld   de,Display
+    push de
     call JoyTextDelay_ForcehJoyDown
     ret  z
-    ldh  a,[hJoyLast]
-    ld   e,a
     ldh  a,[hJoyPressed]
     ld   c,$01
     rlca
@@ -77,7 +74,7 @@ HandleInput:
     ld   c,a
     dec  b
 .checkIfaButtonOrSelectButtonPressed:
-    ld   a,e
+    ldh  a,[hJoyLast]
     rrca
     jr   nc,.aButtonNotPressed
     rrca
@@ -90,18 +87,17 @@ HandleInput:
     ld   a,c
     add  a,[hl]
     ld   [hl],a
-    jp   CloseSRAM
+    ret
 .aButtonNotPressed:
     rrca
-    jr   c,.bButtonPressed
+    jr   nc,.bButtonNotPressed
+    ld   b,c
+    xor  a
+    ld   c,a
+.bButtonNotPressed:
     rrca
     jr   c,.aButtonNotPressedSelectButtonPressed
     add  hl,bc
-    ret
-.bButtonPressed:
-    ld   a,c
-    add  a,h
-    ld   h,a
     ret
 .aButtonNotPressedSelectButtonPressed:
     ldh  a,[hROMBank]

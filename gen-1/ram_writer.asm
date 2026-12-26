@@ -6,48 +6,6 @@ include "ram/hram.asm"
 SECTION "RAMWriter", ROM0
 
 load "", wramx[$d5e9]
-HandleInput:
-    call Joypad
-    ldh  a,[hJoyPressed]
-    ld   bc,$0001
-    rlca
-    jr   c,.checkIfaButtonOrbButtonPressed
-    rlca
-    jr   c,.negative
-    ld   c,$10
-    rlca
-    jr   c,.negative
-    rlca
-    jr   c,.checkIfaButtonOrbButtonPressed
-    rlca
-    jr   c,.startButtonPressed
-    rlca
-    ret  nc
-    jp   hl
-.startButtonPressed:
-    pop  hl
-    ret
-.negative:
-    xor  a
-    sub  c
-    ld   c,a
-    dec  b
-.checkIfaButtonOrbButtonPressed:
-    ld   a,c
-    bit  0,e
-    jr   nz,.aButtonPressed
-    bit  1,e
-    jr   nz,.bButtonPressed
-    add  hl,bc
-    ret
-.aButtonPressed:
-    add  a,[hl]
-    ld   [hl],a
-    ret
-.bButtonPressed:
-    add  a,h
-    ld   h,a
-    ret
 PrintHex:
     push af
     swap a
@@ -59,11 +17,27 @@ PrintHex:
     or   'A'
     ld   [hl+],a
     ret
-RAMWriter:
-    ASSERT @ == $d62b
-    ld   hl,$d000
-Display:
-    call HandleInput
+.negative:
+    xor  a
+    sub  c
+    ld   c,a
+    dec  b
+.checkIfaButtonOrbButtonPressed:
+    ld   a,e
+    rrca
+    jr   nc,.aButtonNotPressed
+    ld   a,[hl]
+    add  a,c
+    ld   [hl],a
+    jr   .display
+.aButtonNotPressed:
+    rrca
+    jr   nc,.bButtonNotPressed
+    ld   b,c
+    ld   c,$00
+.bButtonNotPressed:
+    add  hl,bc
+.display:
     push hl
     ld   de,-$0008
     add  hl,de
@@ -77,7 +51,10 @@ Display:
     ld   a,d
     call PrintHex
     ld   a,e
-    call PrintHex
+    db   $cd ; call PrintHex
+.jumpToHL:
+    ASSERT LOW(PrintHex) == $e9 ; jp hl
+    dw   PrintHex
     ld   [hl],'　'
     inc  hl
     ld   a,[de]
@@ -91,5 +68,26 @@ Display:
     ld   a,'▶'
     ld   [wTileMap + $ab],a
     pop  hl
-    jr   Display
-    ASSERT @ == $d661
+    jr   RAMWriter.handleInput
+RAMWriter:
+    ASSERT @ == $d63c
+    ld   hl,$d000
+.handleInput:
+    call Joypad
+    ldh  a,[hJoyPressed]
+    ld   bc,$0001
+    rlca
+    jr   c,PrintHex.checkIfaButtonOrbButtonPressed
+    rlca
+    jr   c,PrintHex.negative
+    ld   c,$10
+    rlca
+    jr   c,PrintHex.negative
+    rlca
+    jr   c,PrintHex.checkIfaButtonOrbButtonPressed
+    rlca
+    ret  c
+    rlca
+    call c,PrintHex.jumpToHL
+    jr   PrintHex.display
+    ASSERT @ == $d65d
