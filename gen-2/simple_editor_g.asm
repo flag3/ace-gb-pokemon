@@ -33,7 +33,7 @@ Direction:
     ld   a,[hl+]
     ld   a,[hl+]
 .minus:
-    dec  hl
+    ld   a,[hl-]
     ld   b,h
     db   $50
     ld   de,wTilemap + $2f
