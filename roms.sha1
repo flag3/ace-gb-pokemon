@@ -95,3 +95,5 @@ ce605df4c79a33dae43143bcd027e4ec2f502444  gen-2/OAMDMA_c.gb
 02f07d9977615af95dcfc80fe5271aec3886a683  gen-2/clean_up_g.gb
 8dd6086e0bce6fab59dc2d40b6346103ec8e6b14  gen-2/ram_writer_c.gb
 9dbc74f30cc3d4bab8f6d335cc3896fc1bbe560b  gen-2/ram_writer_g.gb
+7599241623110a92940346373bd308ce5f2a6b6b  gen-2/simple_editor_c.gb
+6f5ed5a60218c6397a1a291482d9d2b6890b0ab4  gen-2/simple_editor_g.gb

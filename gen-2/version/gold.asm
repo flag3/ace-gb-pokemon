@@ -1,5 +1,6 @@
 include "macros/def_banked.asm"
 
+DEF GetJoypad EQU $0934
 DEF Get2bbpViaHDMA EQU $0e5b
 DEF LoadStandardFont EQU $0d87
 DEF LoadFontsExtra EQU $0d95
@@ -28,6 +29,7 @@ DEF wWildMonMoves EQU $cc07
 DEF wTileDown EQU $ce97
 DEF wMenuSelection EQU $cedf
 DEF wMenuCursorY EQU $cf14
+DEF wTempMailMessage EQU $cf21
 DEF wCurItem EQU $cffc
 
 DEF wTempEnemyMonSpecies EQU $d0df
@@ -35,6 +37,7 @@ DEF wEnemyMonMoves EQU $d0e3
 DEF wEnemyMonDVs EQU $d0e7
 DEF wBattleMode EQU $d108
 DEF wPlayerName EQU $d1b5
+DEF wBoxNames EQU $d8b2
 DEF wPartyMon1OT EQU $db10
 
 DEF hROMBank EQU $ff9f
