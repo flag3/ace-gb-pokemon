@@ -93,7 +93,7 @@ ce605df4c79a33dae43143bcd027e4ec2f502444  gen-2/OAMDMA_c.gb
 9875a58ab3a9d1b29dc066e85d2a1a2de656ee0f  gen-2/OAMDMA_g.gb
 4e9f27481f817e841a3d19070d0694582a0af888  gen-2/clean_up_c.gb
 02f07d9977615af95dcfc80fe5271aec3886a683  gen-2/clean_up_g.gb
-2c163627290de35728d61a096aed63055f86dc31  gen-2/ram_writer_c.gb
-a2226ed02d7f08bad935eaf6bee91b7102db01ea  gen-2/ram_writer_g.gb
-202c226ce3fb63b00e8f9c9f3adc2654fe7ef9c7  gen-2/simple_editor_c.gb
-fd4393e28cfc2a1a5128d4088d903b601097e9dc  gen-2/simple_editor_g.gb
+a7753b487850105942765baeb671f54e02048e12  gen-2/ram_writer_c.gb
+606ae7b5ca18c4bc26be2b7a4216b6fd855faa35  gen-2/ram_writer_g.gb
+d19a20e86e7239f8d01ce30efd52e2b133ea68bf  gen-2/simple_editor_c.gb
+50fd0c54a3c8e79df4373331e31174854f04e238  gen-2/simple_editor_g.gb

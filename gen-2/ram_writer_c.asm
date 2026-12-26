@@ -34,21 +34,21 @@ Display:
     call PrintHex
     ld   bc,$000c
 .loop:
-    ld   [hl],'│'
-    inc  hl
+    ld   a,'│'
+    ld   [hl+],a
     ld   a,d
     call PrintHex
     ld   a,e
     call PrintHex
-    ld   [hl],'　'
-    inc  hl
+    ld   a,'　'
+    ld   [hl+],a
     ld   a,[de]
     call PrintHex
     inc  de
     ld   [hl],'│'
     add  hl,bc
-    ld   a,h
-    cp   $c6
+    ld   a,l
+    cp   LOW(wTilemap + $0b + 20 * 18)
     jr   nz,.loop
     call CloseSRAM
     ld   a,'▶'
@@ -94,8 +94,8 @@ Display:
 .aButtonPressedSelectButtonNotPressed:
     ldh  a,[hROMBank]
     call OpenSRAM
-    ld   a,c
-    add  a,[hl]
+    ld   a,[hl]
+    add  a,c
     ld   [hl],a
     ret
 .aButtonNotPressed:
@@ -106,22 +106,22 @@ Display:
     ld   c,a
 .bButtonNotPressed:
     rrca
-    jr   c,.aButtonNotPressedSelectButtonPressed
-    add  hl,bc
-    ret
-.aButtonNotPressedSelectButtonPressed:
+    jr   nc,.selectButtonNotPressed
     ldh  a,[hROMBank]
     add  a,c
     rst  Bankswitch
     ret
+.selectButtonNotPressed:
+    add  hl,bc
+    ret
 PrintHex:
-    push af
-    swap a
     call .digit
-    pop  af
 .digit:
+    swap a
+    push af
     and  $0f
     add  a,'０'
     or   'A'
     ld   [hl+],a
+    pop  af
     ret
