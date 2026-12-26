@@ -15,7 +15,7 @@ LoadFont:
     db   $50
     call SetDefaultBGPAndOBP
     ld   h,$dd
-    ld   l,$0b
+    ld   l,$13
     xor  a
     db   $50
 Direction:
