@@ -15,6 +15,8 @@ DEFBanked ReceiveKeyItem, $03, $55d7
 DEF CopyBoxmonToTempEnd EQU $688c
 
 DEFBanked FontExtra, $3e, $4000
+; second instruction of _LoadFontsBattleExtra
+DEFBanked LoadFontsBattleExtra, $3e, $74fd
 
 DEF vTiles2TileA EQU $9600
 
@@ -35,4 +37,5 @@ DEF wBattleMode EQU $d25e
 
 DEF hROMBank EQU $ff9d
 DEF hJoypadDown EQU $ffa4
+DEF hJoyPressed EQU $ffa7
 DEF hJoyLast EQU $ffa9

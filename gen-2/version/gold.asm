@@ -17,6 +17,8 @@ DEFBanked GiftSpearowMail, $22, $6e2c
 DEFBanked GiftSpearowName, $22, $6e49
 DEFBanked GiftSpearowOTName, $22, $6e4e
 
+; second instruction of _LoadFontsBattleExtra
+DEFBanked LoadFontsBattleExtra, $3e, $4035
 DEFBanked FontExtra, $3e, $40f2
 
 DEF vTiles2TileA EQU $9600
@@ -37,4 +39,5 @@ DEF wPartyMon1OT EQU $db10
 
 DEF hROMBank EQU $ff9f
 DEF hJoypadDown EQU $ffa6
+DEF hJoyPressed EQU $ffa9
 DEF hJoyLast EQU $ffab

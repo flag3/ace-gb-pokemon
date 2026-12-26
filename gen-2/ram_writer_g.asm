@@ -1,7 +1,6 @@
-include "home/header.asm"
 include "version/gold.asm"
 include "constants/charmap.asm"
-include "macros/code.asm"
+include "macros/farcall.asm"
 
 SECTION "RAMWriter", ROM0
 
@@ -10,16 +9,12 @@ Init:
     call SetDefaultBGPAndOBP
     call WaitBGMap
     call LoadStandardFont
-    call LoadFontsExtra
     ld   de,FontExtra
-    ld   hl,vTiles2TileA
-    lb   bc,FontExtraBank,$19
-    call Get2bbpViaHDMA
+    farcall LoadFontsBattleExtra
     ldh  a,[hROMBank]
     push af
     ld   hl,$d000
 Display:
-    call HandleInput
     push hl
     ld   de,-$0008
     add  hl,de
@@ -51,22 +46,21 @@ Display:
     ld   a,'▶'
     ld   [wTilemap + $ab],a
     pop  hl
+    call HandleInput
     jr   Display
 HandleInput:
     call JoyTextDelay_ForcehJoyDown
     ldh  a,[hJoyLast]
     ld   e,a
-    ld   bc,$0001
+    ldh  a,[hJoyPressed]
+    ld   c,$01
     rlca
     jr   c,.checkIfaButtonOrSelectButtonPressed
-    dec  bc
-    dec  bc
     rlca
-    jr   c,.checkIfaButtonOrSelectButtonPressed
-    ld   c,-$10
+    jr   c,.negative
+    ld   c,$10
     rlca
-    jr   c,.checkIfaButtonOrSelectButtonPressed
-    ld   bc,$0010
+    jr   c,.negative
     rlca
     jr   c,.checkIfaButtonOrSelectButtonPressed
     ld   c,b
@@ -76,6 +70,11 @@ HandleInput:
     pop  af
     rst  Bankswitch
     ret
+.negative:
+    xor  a
+    sub  c
+    ld   c,a
+    dec  b
 .checkIfaButtonOrSelectButtonPressed:
     ld   a,e
     rrca
@@ -104,7 +103,7 @@ HandleInput:
     ld   h,a
     ret
 .aButtonNotPressedSelectButtonPressed:
-    ld   a,[hROMBank]
+    ldh  a,[hROMBank]
     add  a,c
     rst  Bankswitch
     ret

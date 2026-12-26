@@ -5,21 +5,18 @@ include "ram/hram.asm"
 
 SECTION "RAMWriter", ROM0
 
-load "", wramx[$d5e9]
+load "", wramx[$d5ea]
 HandleInput:
     call Joypad
     ldh  a,[hJoyPressed]
     ld   bc,$0001
     rlca
     jr   c,.checkIfaButtonOrbButtonPressed
-    dec  bc
-    dec  bc
     rlca
-    jr   c,.checkIfaButtonOrbButtonPressed
-    ld   c,-$10
+    jr   c,.negative
+    ld   c,$10
     rlca
-    jr   c,.checkIfaButtonOrbButtonPressed
-    ld   bc,$0010
+    jr   c,.negative
     rlca
     jr   c,.checkIfaButtonOrbButtonPressed
     rlca
@@ -30,6 +27,11 @@ HandleInput:
 .startButtonPressed:
     pop  hl
     ret
+.negative:
+    xor  a
+    sub  c
+    ld   c,a
+    dec  b
 .checkIfaButtonOrbButtonPressed:
     ld   a,c
     bit  0,e
