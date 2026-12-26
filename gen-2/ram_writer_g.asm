@@ -50,6 +50,7 @@ Display:
     jr   Display
 HandleInput:
     call JoyTextDelay_ForcehJoyDown
+    ret  z
     ldh  a,[hJoyLast]
     ld   e,a
     ldh  a,[hJoyPressed]

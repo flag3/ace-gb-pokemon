@@ -6,7 +6,7 @@ include "macros/wram.asm"
 
 WRAM SetUp, $da47
     ld   a,sBox10Bank
-    ld   bc,$00b4
+    ld   bc,$00b5
     ld   de,wOverwoldMapBlocks
     ld   hl,sBox10
     push de
@@ -58,6 +58,7 @@ Display:
     jr   Display
 HandleInput:
     call JoyTextDelay_ForcehJoyDown
+    ret  z
     ldh  a,[hJoyLast]
     ld   e,a
     ldh  a,[hJoyPressed]
