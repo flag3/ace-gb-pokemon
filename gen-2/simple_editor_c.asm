@@ -4,26 +4,26 @@ include "macros/farcall.asm"
 SECTION "SimpleEditor", ROM0
 
 ; Box names 1-9. Each $50 is a string terminator, executed as ld d,b
-; or used as the operand of sub a,$50.
+; or used as the operand of sbc a,$50.
 load "BoxNames", wramx[wBoxNames]
 LoadFont:
     inc  e
     ld   a,FontExtraBank
-    rst  FarCall
     ld   a,a
+    rst  FarCall
     call LoadStandardFont
     db   $50
-    call SetDefaultBGPAndOBP
     ld   h,$dd
+    call SetDefaultBGPAndOBP
     ld   l,$13
     xor  a
     db   $50
 Direction:
     rrca
     adc  a,$28
-    ld   a,a
     rrca
     daa
+    ld   a,a
     sra  a
     db   $50
     sbc  a,$0a
@@ -39,12 +39,12 @@ Direction:
     ld   de,wTilemap + $2f
     call PrintB
     ld   b,l
-    sub  a,$50
-    call PrintB
+    sbc  a,$50
     call GetJoypad
-    inc  e
-    sub  a,$50
+    call PrintB
     ld   b,[hl]
+    sbc  a,$50
+    inc  e
     call PrintB
     rrca
     jp   c,.plus
