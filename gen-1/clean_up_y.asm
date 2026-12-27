@@ -1,4 +1,5 @@
 include "constants/item_constants.asm"
+include "constants/misc_constants.asm"
 include "macros/farcall.asm"
 include "version/_current.asm"
 include "ram/wram.asm"
@@ -25,7 +26,7 @@ Remaining:
     inc  hl
     ld   [hl],a
     ld   [wListScrollOffset],a
-    ld   a,$16 ; the Eevee has not been taken
-    ld   [HS_CELADON_MANSION_EEVEE_GIFT],a
+    ld   hl,HS_CELADON_MANSION_EEVEE_GIFT
+    res  BIT_EEVEE_GIFT_HIDDEN,[hl]
     ld   b,FALCON_BADGE
     jp   GiveItem
