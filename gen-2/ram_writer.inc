@@ -62,7 +62,7 @@ Display:
     pop  af
     rst  Bankswitch
 IF DEF(_CRYSTAL)
-    ld   a,$f9 ; WRAM bank 1
+    ld   a,$01 ; WRAM bank 1
     ldh  [rSVBK],a
     jp   ReturnToMapFromSubMenu
 ELSE
