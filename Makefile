@@ -59,6 +59,9 @@ check-all-versions:
 		fi \
 	done
 
+# Rebuild when a shared file changes
+$(ALL_FILES): $(wildcard common/*.asm gen-2/*.inc)
+
 # Pattern rule for building GB files
 gen-1/%_red.gb: gen-1/%.asm gen-1/version/red.asm
 	@echo "Building $< for version red..."

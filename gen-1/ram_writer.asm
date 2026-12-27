@@ -6,17 +6,7 @@ include "ram/hram.asm"
 SECTION "RAMWriter", ROM0
 
 load "", wramx[$d5e9]
-PrintHex:
-    push af
-    swap a
-    call .digit
-    pop  af
-.digit:
-    and  $0f
-    add  a,'０'
-    or   'A'
-    ld   [hl+],a
-    ret
+include "common/print_hex.asm"
 
 ; Input handling, jumped to from RAMWriter.handleInput. bc = step
 StepBackward:

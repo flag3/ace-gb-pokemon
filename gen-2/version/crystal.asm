@@ -1,3 +1,5 @@
+DEF _CRYSTAL EQU 1
+
 include "macros/def_banked.asm"
 
 DEF GetJoypad EQU $0984
@@ -25,7 +27,7 @@ DEFBanked sBox10, $03, $afde
 
 DEF wTilemap EQU $c4a0
 DEF wWildMonMoves EQU $c729
-DEF wOverwoldMapBlocks EQU $c800
+DEF wOverworldMapBlocks EQU $c800
 DEF wMenuSelection EQU $cf68
 DEF wMenuCursorY EQU $cf9d
 
