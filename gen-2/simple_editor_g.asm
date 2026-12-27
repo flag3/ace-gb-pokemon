@@ -13,10 +13,10 @@ LoadFont:
     rst  FarCall
     call LoadStandardFont
     db   $50
-    call SetDefaultBGPAndOBP
     ld   h,$d6
+    call SetDefaultBGPAndOBP
     ld   l,$e6
-    sub  a,a
+    xor  a
     db   $50
 Direction:
     rrca
@@ -64,9 +64,9 @@ endl
 ; Mail message. $4e is the line break, executed as ld c,[hl].
 load "MailMessage", wram0[wTempMailMessage]
 SetUp:
+    ld   de,FontExtra + 1
     ld   l,LOW(LoadFontsBattleExtra - 1)
     ld   h,HIGH(LoadFontsBattleExtra - 1)
-    ld   de,FontExtra + 1
     jp   LoadFont
 PrintB:
     call .digit

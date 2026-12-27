@@ -109,8 +109,8 @@ PrintHex:
 .digit:
     swap a
     push af
-    and  $0f
-    add  a,'０'
+    or   $f0
+    add  a,'０' - $f0
     or   'A'
     ld  [hl+],a
     pop  af

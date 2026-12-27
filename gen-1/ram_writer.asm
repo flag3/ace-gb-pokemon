@@ -12,8 +12,8 @@ PrintHex:
     call .digit
     pop  af
 .digit:
-    and  $0f
-    add  a,'０'
+    or   $f0
+    add  a,'０' - $f0
     or   'A'
     ld   [hl+],a
     ret
@@ -46,8 +46,8 @@ PrintHex:
     ld   hl,wTileMap + $0B
     ld   bc,$000c
 .loop:
-    ld   [hl],'│'
-    inc  hl
+    ld   a,'│'
+    ld   [hl+],a
     ld   a,d
     call PrintHex
     ld   a,e
@@ -55,15 +55,15 @@ PrintHex:
 .jumpToHL:
     ASSERT LOW(PrintHex) == $e9 ; jp hl
     dw   PrintHex
-    ld   [hl],'　'
-    inc  hl
+    ld   a,'　'
+    ld   [hl+],a
     ld   a,[de]
     call PrintHex
     inc  de
     ld   [hl],'│'
     add  hl,bc
-    ld   a,h
-    cp   $c5
+    ld   a,l
+    cp   LOW(wTileMap + $0b + 20 * 18)
     jr   nz,.loop
     ld   a,'▶'
     ld   [wTileMap + $ab],a

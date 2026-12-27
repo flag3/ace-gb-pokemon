@@ -68,8 +68,8 @@ endl
 load "MailMessage", wramx[wTempMailMessage]
 SetUp:
     ld   de,FontExtra + $ff
-    ld   h,$47 ; swapped at Entry
     ld   l,LOW(LoadFontsBattleExtra)
+    ld   h,$47 ; swapped at Entry
     jp   Entry
 PrintB:
     call .digit

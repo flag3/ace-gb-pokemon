@@ -3,16 +3,19 @@ include "ram/wram.asm"
 
 SECTION "SimpleEditor", ROM0
 
+; Box nicknames 1-16. The first 15 use all 5 characters, so the 6th byte is
+; always the terminator $50, executed as ld d,b or used as an operand.
+; or d, or l, sbc a,$50 and adc a,$50 only fill up the 5 characters.
 load "", wramx[wBoxMon1Nick]
-    xor  a
     ld   h,$d5
+    or   d
     ld   l,$e3
     db   $50
+    xor  a
 Check:
     cpl
     rrca
     ld   de,$50e3
-    db   $50
     jr   nc,.plus
     rrca
     jr   nc,.minus
@@ -29,10 +32,11 @@ Check:
     daa
     cpl
     sra  a
-    db   $50, $50
     sbc  a,e
+    db   $50
     add  a,[hl]
     ld   [hl-],a
+    or   l
 .plus:
     ld   a,[hl+]
     ld   a,[hl+]
@@ -44,11 +48,11 @@ Check:
     db   $50
     ld   b,l
     call PrintB
-    inc  e
-    db   $50
+    sbc  a,$50
     ld   b,[hl]
+    inc  e
     call PrintB
-    db   $50, $50
+    db   $50
     call JoypadBank3
     xor  a
     add  a,d
@@ -57,13 +61,13 @@ Check:
     jr   nc,Check
 PrintB:
     ld   c,b
-    db   $50, $50
+    adc  a,$50
     ld   b,$c3
     call .digit
-    db   $50
 .digit:
-    inc  e
+    db   $50
     swap c
+    inc  e
     ld   a,$0f
     db   $50
     and  c
