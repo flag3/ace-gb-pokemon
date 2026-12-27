@@ -1,5 +1,40 @@
-	charmap "A",  $60
-	charmap "│",  $7c
-	charmap "　", $7f ; Unicode Ideographic Space U+3000
-	charmap "▶",  $ed
-	charmap "０", $f6
+    charmap "A",  $60
+    charmap "│",  $7c
+    charmap "　", $7f ; Unicode Ideographic Space U+3000
+    charmap "▶",  $ed
+    charmap "０", $f6
+
+; text
+    charmap "ボ", $1c
+    charmap "じ", $2c
+    charmap "ぜ", $2e
+    charmap "だ", $30
+    charmap "<NEXT>", $4e
+    charmap "@", $50
+    charmap "<DONE>", $57
+    charmap "<PROMPT>", $58
+    charmap "ウ", $82
+    charmap "ク", $87
+    charmap "ス", $8c
+    charmap "ミ", $9e
+    charmap "ッ", $ac
+    charmap "ュ", $ae
+    charmap "い", $b2
+    charmap "う", $b3
+    charmap "か", $b6
+    charmap "き", $b7
+    charmap "く", $b8
+    charmap "こ", $ba
+    charmap "し", $bc
+    charmap "す", $bd
+    charmap "な", $c5
+    charmap "に", $c6
+    charmap "ま", $cf
+    charmap "を", $dd
+    charmap "っ", $df
+    charmap "ゃ", $e0
+    charmap "ゅ", $e1
+    charmap "ょ", $e2
+    charmap "ー", $e3
+    charmap "？", $e6
+    charmap "！", $e7

@@ -24,6 +24,7 @@ DEFBanked FontExtra, $3e, $40f2
 
 DEF vTiles2TileA EQU $9600
 
+DEF wShadowOAM EQU $c300
 DEF wTilemap EQU $c3a0
 DEF wWildMonMoves EQU $cc07
 DEF wTileDown EQU $ce97
@@ -35,11 +36,14 @@ DEF wCurItem EQU $cffc
 DEF wTempEnemyMonSpecies EQU $d0df
 DEF wEnemyMonMoves EQU $d0e3
 DEF wEnemyMonDVs EQU $d0e7
+DEF wEnemyMonLevel EQU $d0ee
 DEF wBattleMode EQU $d108
 DEF wPlayerName EQU $d1b5
+DEF wRAMWriter EQU $d6e6
 DEF wBoxNames EQU $d8b2
 DEF wPartyMon1OT EQU $db10
 
+DEF hTransferShadowOAM EQU $ff80
 DEF hROMBank EQU $ff9f
 DEF hJoypadDown EQU $ffa6
 DEF hJoyPressed EQU $ffa9

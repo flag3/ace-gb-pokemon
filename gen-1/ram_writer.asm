@@ -5,7 +5,7 @@ include "ram/hram.asm"
 
 SECTION "RAMWriter", ROM0
 
-load "", wramx[$d5e9]
+load "", wramx[wRAMWriterStart]
 include "common/print_hex.asm"
 
 ; Input handling, jumped to from RAMWriter.handleInput. bc = step
@@ -13,9 +13,9 @@ StepBackward:
     xor  a
     sub  c
     ld   c,a
-    dec  b
+    dec  b ; b was 0, so bc = -step
 StepForward:
-    ld   a,e
+    ld   a,e ; buttons held, left by Joypad
     rrca
     jr   nc,.aButtonNotPressed
     ld   a,[hl]
@@ -25,7 +25,7 @@ StepForward:
 .aButtonNotPressed:
     rrca
     jr   nc,.bButtonNotPressed
-    ld   b,c
+    ld   b,c ; step * $100
     ld   c,$00
 .bButtonNotPressed:
     add  hl,bc
@@ -64,7 +64,7 @@ Display:
     jr   RAMWriter.handleInput
 
 RAMWriter:
-    ASSERT @ == $d63c
+    ASSERT @ == wRAMWriterEntry
     ld   hl,$d000
 .handleInput:
     call Joypad

@@ -4,5 +4,5 @@ include "macros/farcall.asm"
 
 SECTION "RAMWriter", ROM0
 
-load "", wramx[$d6e6]
+load "", wramx[wRAMWriter]
 include "ram_writer.inc"

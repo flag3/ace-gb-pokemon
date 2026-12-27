@@ -1,99 +1,18 @@
-include "macros/wram.asm"
 include "constants/item_constants.asm"
-include "constants/hardware_constants.asm"
 include "version/crystal.asm"
 
-WRAM OAMDMACode, $d6e9
-    ldh  a, [rSVBK]
-    sub  a, $f9
-    call z, Routine
-    ld   a, $c4
-    db   $18, $83
+; Where each routine is placed
+DEF OAMDMACodeAddr               EQU $d6e9
+DEF RoutineAddr                  EQU $d6f4
+DEF SetUpAddr                    EQU $dace
+DEF WalkingWallsAddr             EQU $db1f
+DEF CatchTrainerPokemonAddr      EQU $da86
+DEF WildShinyAddr                EQU $da01
+DEF EncounterSpecificPokemonAddr EQU $da10
+DEF RAMWriterInBattleAddr        EQU $da9e
+DEF CleanUpAddr                  EQU $d2b1
 
-WRAM Routine, $d6f4
-    xor  a
-    call c, WalkingWalls
-    xor  a
-    call c, CatchTrainerPokemon
-    xor  a
-    call c, WildShiny
-    xor  a
-    call c, EncounterSpecificPokemon
-    xor  a
-    call c, RAMWriterInBattle
-    ret
+DEF RAM_WRITER_ITEM EQU TM17
+DEF wMenuHeaderUnused EQU $cf7f
 
-WRAM SetUp, $dace
-    ld   a, $18
-    ld   hl, $ff80
-    ld   [hl+], a
-    ld   [hl], $72
-    ld   hl, OAMDMACode
-    ld   de, $fff4
-    ld   bc, $000b
-    jp   CopyBytes
-
-WRAM WalkingWalls, $db1f
-    ldh  a, [hJoypadDown]
-    bit  1, a
-    ret  z
-    xor  a
-    ld   hl, wTileDown
-    ld   [hl+], a
-    ld   [hl+], a
-    ld   [hl+], a
-    ld   [hl], a
-    ret
-
-WRAM CatchTrainerPokemon, $da86
-    ld   hl, wBattleMode
-    ld   a, $02
-    sub  [hl]
-    ret  nz
-    ld   b, a
-    ldh  a, [hJoypadDown]
-    and  $04
-    ret  z
-    ld   c, a
-    dec  [hl]
-    ld   de, wWildMonMoves
-    ld   hl, wEnemyMonMoves
-    jp   CopyBytes
-
-WRAM WildShiny, $da01
-    ld   hl, wBattleMode
-    bit  0, [hl]
-    ret  z
-    ld   hl, wEnemyMonDVs
-    ld   [hl], $fa
-    inc  hl
-    ld   [hl], $aa
-    ret
-
-WRAM EncounterSpecificPokemon, $da10
-    ld   hl, wBattleMode
-    bit  1, [hl]
-    ret  nz
-    ld   hl, wTempEnemyMonSpecies
-    ld   [hl], $fb
-    ld   l, $44
-    ld   [hl], $1e
-    ret
-
-WRAM RAMWriterInBattle, $da9e
-    ld   a, [wMenuSelection]
-    cp   TM17
-    ret  nz
-    ld   a, [$cf7f]
-    cp   $d4
-    ret  nz
-    ld   a, $0d
-    ld   [wMenuCursorY], a
-    ret
-
-WRAM CleanUp, $d2b1
-    ld   hl, $ff80
-    ld   [hl], $3e
-    inc  hl
-    ld   [hl], $c3
-    ret
+include "OAMDMA.inc"

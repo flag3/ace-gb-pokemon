@@ -7,25 +7,25 @@ SECTION "CleanupY", ROM0
 
 load "ChangeName", wramx[$d000]
 ChangeName:
-    farcall ChoosePlayerName
-    ;farcall ChooseRivalName
+    farcall ChoosePlayerName ; or ChooseRivalName
     call ReloadMapData
     jp   RestoreScreenTilesAndReloadTilePatterns
     db   $00, $00
 
 load "Remaining", wramx[$d010]
 Remaining:
+    ; clear the party, the Pokedex, the bag and the money.
+    ; the first species and the middle byte of the money are skipped
     xor  a
     ld   hl,wPartyCount
     ld   [hl+],a
     inc  hl
-    ld   bc,$01A7
+    ld   bc,wPlayerMoney + 1 - (wPartySpecies + 1)
     call FillMemory
     inc  hl
     ld   [hl],a
     ld   [wListScrollOffset],a
-    ld   [$D592],a
-    ld   a,$16
+    ld   a,$16 ; the Eevee has not been taken
     ld   [HS_CELADON_MANSION_EEVEE_GIFT],a
     ld   b,FALCON_BADGE
     jp   GiveItem

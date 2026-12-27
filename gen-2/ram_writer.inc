@@ -43,7 +43,7 @@ Display:
     ld   de,Display
     push de
     call JoyTextDelay_ForcehJoyDown
-    ret  z
+    ret  z ; to Display
     ldh  a,[hJoyPressed]
     ld   c,$01
     rlca
@@ -55,7 +55,7 @@ Display:
     jr   c,StepBackward
     rlca
     jr   c,StepForward
-    ld   c,b
+    ld   c,b ; no step, b is still 0
     rlca
     jr   nc,StepForward
     pop  hl
@@ -74,7 +74,7 @@ StepBackward:
     xor  a
     sub  c
     ld   c,a
-    dec  b
+    dec  b ; b was 0, so bc = -step
 StepForward:
     ldh  a,[hJoyLast]
     rrca
@@ -93,7 +93,7 @@ StepForward:
 .aButtonNotPressed:
     rrca
     jr   nc,.bButtonNotPressed
-    ld   b,c
+    ld   b,c ; step * $100
     xor  a
     ld   c,a
 .bButtonNotPressed:

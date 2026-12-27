@@ -1,25 +1,33 @@
+include "constants/charmap.asm"
+include "constants/hardware.asm"
+include "constants/pokemon_constants.asm"
+include "macros/code.asm"
 include "version/_current.asm"
 include "ram/wram.asm"
 
 SECTION "Screen", ROM0
 
-load "", wramx[$d5e9]
+DEF POKEMON_SPECIES EQU RATTATA
+DEF POKEMON_LEVEL   EQU 2
+DEF RET_OPCODE      EQU $c9
+
+load "", wramx[wRAMWriterStart]
 Screen:
-    ld   bc,$0907
-    ld   hl,$c3e1
+    lb   bc,9,7 ; height, width
+    ld   hl,wTileMap + 20 * 3 + 5
     call TextBoxBorder
     ld   de,Name
-    ld   hl,$c40b
+    ld   hl,wTileMap + 20 * 5 + 7
     call PlaceString
     ld   a,$05
     ld   [wTopMenuItemY],a
     ld   a,$06
     ld   [wTopMenuItemX],a
-    ld   a,$03
+    ld   a,PAD_A | PAD_B ; also the last menu item, 3
     ld   [wMaxMenuItem],a
     ld   [wMenuWatchedKeys],a
     call HandleMenuInput
-    bit  1,a
+    bit  B_PAD_B,a
     ret  nz
     ld   a,[wCurrentMenuItem]
     and  a
@@ -31,7 +39,7 @@ Screen:
     ld   hl,HackableText
     jp   PrintText
 Obtain:
-    ld   bc,$a502
+    lb   bc,POKEMON_SPECIES,POKEMON_LEVEL
     jp   GivePokemon
 Clear:
     ld   hl,ClearText
@@ -42,10 +50,10 @@ Clear:
     ret  nz
     xor  a
     ld   hl,wBoxCount
-    ldi  [hl],a
-    dec  a
+    ld   [hl+],a
+    dec  a ; $ff, end of the list
     ld   [hl],a
-    ld   a,$c9
+    ld   a,RET_OPCODE
     ld   [wBoxMon1Nick],a
     ret
 Exec:
@@ -59,10 +67,11 @@ Exec:
 
 load "text", wramx[$d3af]
 Name:
-    db $c6, $e1, $b3, $bc, $e1, $4e, $bc, $e2, $b7, $b6, $4e, $2c, $df, $ba, $b3, $4e, $2e, $b2, $2c, $e0, $b8, $50
+    db   "にゅうしゅ<NEXT>しょきか<NEXT>じっこう<NEXT>ぜいじゃく@"
+; Texts for PrintText start with the command $00
 ClearText:
-    db $00, $1c, $ac, $87, $8c, $dd, $7f, $bc, $e2, $b7, $b6, $bc, $cf, $bd, $b6, $e6, $57
+    db   $00, "ボックスを　しょきかしますか？<DONE>"
 ExecText:
-    db $00, $1c, $ac, $87, $8c, $dd, $7f, $2c, $df, $ba, $b3, $bc, $cf, $bd, $b6, $e6, $57
+    db   $00, "ボックスを　じっこうしますか？<DONE>"
 HackableText:
-    db $00, $2e, $b2, $2c, $e0, $b8, $30, $c5, $e3, $e7, $58
+    db   $00, "ぜいじゃくだなー！<PROMPT>"

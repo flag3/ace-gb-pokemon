@@ -1,3 +1,4 @@
+include "constants/misc_constants.asm"
 include "macros/farcall.asm"
 include "version/_current.asm"
 include "ram/wram.asm"
@@ -14,10 +15,10 @@ ChangeRivalName:
 load "Remaining", wramx[$d010]
 Remaining:
     ld   hl,HS_CELADON_MANSION_EEVEE_GIFT
-    res  5,[hl]
+    res  BIT_EEVEE_GIFT_HIDDEN,[hl]
     xor  a
     ld   [wPartyCount],a
     ld   a,[wPlayerStarter]
     ld   b,a
-    ld   c,5
+    ld   c,5 ; level
     jp   GivePokemon

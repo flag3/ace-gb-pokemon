@@ -1,19 +1,21 @@
+include "constants/charmap.asm"
 include "constants/hardware.asm"
+include "constants/pokemon_constants.asm"
 include "version/_current.asm"
 include "ram/wram.asm"
 include "ram/hram.asm"
 
 SECTION "InGameTrade", ROM0
 
-DEF CustomGiveMonSpecies EQU $24
-DEF CustomReceiveMonSpecies EQU $15
+DEF CustomGiveMonSpecies EQU PIDGEY
+DEF CustomReceiveMonSpecies EQU MEW
 
 load "CustomInGameTrade", wramx[$d000]
 CustomInGameTrade:
-    ld hl,wCompletedInGameTradeFlags
-    ld a,[hl]
-    push af;
-    res  0,[hl]
+    ld   hl,wCompletedInGameTradeFlags
+    ld   a,[hl]
+    push af
+    res  0,[hl] ; allow trade 0 again
     ld   hl,TradeData
     ld   a,[hl+]
     ld   [wInGameTradeGiveMonSpecies],a
@@ -29,7 +31,6 @@ CustomInGameTrade:
     ld   [wCompletedInGameTradeFlags],a
     ret
 TradeData:
-    db CustomGiveMonSpecies
-    db CustomReceiveMonSpecies
-    db $9e, $ae, $82, $50
-
+    db   CustomGiveMonSpecies
+    db   CustomReceiveMonSpecies
+    db   "ミュウ@"

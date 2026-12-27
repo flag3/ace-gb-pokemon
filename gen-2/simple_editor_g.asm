@@ -5,6 +5,9 @@ SECTION "SimpleEditor", ROM0
 
 ; Box names 1-9. Each $50 is a string terminator, executed as ld d,b
 ; or used as the operand of sbc a,$50.
+;
+; hl = selected address. d-pad: change the value, A: next address,
+; B: previous address, SELECT: run the program, START: exit
 load "BoxNames", wramx[wBoxNames]
 LoadFont:
     dec  de
@@ -13,11 +16,13 @@ LoadFont:
     rst  FarCall
     call LoadStandardFont
     db   $50
-    ld   h,$d6
+    ld   h,HIGH(wRAMWriter)
     call SetDefaultBGPAndOBP
-    ld   l,$e6
+    ld   l,LOW(wRAMWriter)
     xor  a
     db   $50
+; Turn the d-pad bits into the amount to add:
+; right = +$10, left = -$10, up = -$01, down = +$01, none = 0
 Direction:
     rrca
     adc  a,$48
@@ -28,11 +33,11 @@ Direction:
     db   $50
     sbc  a,$12
     add  a,[hl]
-    ld   [hl-],a
-.plus:
+    ld   [hl-],a ; hl - 1 + 2 - 1 = same address
+.nextAddress: ; hl + 2 - 1
     ld   a,[hl+]
     ld   a,[hl+]
-.minus:
+.previousAddress:
     dec  hl
     ld   b,h
     db   $50
@@ -47,15 +52,15 @@ Direction:
     inc  e
     call PrintB
     rrca
-    jp   c,.plus
+    jp   c,.nextAddress ; A
     db   $50
     rrca
-    jp   c,.minus
+    jp   c,.previousAddress ; B
     rrca
-    jp   c,$d6e6
+    jp   c,wRAMWriter ; SELECT
     db   $50
     rrca
-    ret  c
+    ret  c ; START
     jr   nc,Direction
     db   $50
     ASSERT @ == $d8ff
@@ -68,6 +73,7 @@ SetUp:
     ld   l,LOW(LoadFontsBattleExtra - 1)
     ld   h,HIGH(LoadFontsBattleExtra - 1)
     jp   LoadFont
+; Print b as two hex digits, then return the pressed buttons in a
 PrintB:
     call .digit
 .digit:
@@ -76,7 +82,7 @@ PrintB:
     db   $4e
     ld   a,$0f
     and  b
-    add  a,$90
+    add  a,$90 ; $90-$9f -> tile of 0-9, A-F
     and  a
     daa
     sub  a,$a0
