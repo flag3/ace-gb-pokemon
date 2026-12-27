@@ -12,8 +12,8 @@ PrintHex:
     call .digit
     pop  af
 .digit:
-    or   $f0
-    add  a,'０' - $f0
+    and  $0f
+    add  a,'０'
     or   'A'
     ld   [hl+],a
     ret

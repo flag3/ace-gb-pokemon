@@ -20,20 +20,20 @@ LoadFont:
     db   $50
 Direction:
     rrca
-    adc  a,$28
+    adc  a,$48
     rrca
     daa
     ld   a,a
     sra  a
     db   $50
-    sbc  a,$0a
+    sbc  a,$12
     add  a,[hl]
     ld   [hl-],a
 .plus:
     ld   a,[hl+]
     ld   a,[hl+]
 .minus:
-    ld   a,[hl-]
+    dec  hl
     ld   b,h
     db   $50
     ld   de,wTilemap + $2f
