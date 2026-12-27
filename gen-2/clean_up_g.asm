@@ -16,18 +16,18 @@ ReceiveTM33AsKeyItem:
     db   $00, $00, $00, $00 ; up to $dda0
 
 ; Give the first party Pokemon the player's name as its OT name
-Copy:
+CopyPlayerNameToOT:
     ld   bc,NAME_LENGTH
     ld   de,wPartyMon1OT
     ld   hl,wPlayerName
     jp   CopyBytes
     db   $00, $00, $00, $00 ; up to $ddb0
 
-Init:
+GiveGiftPokemon:
     ld   a,GiftSpearowMailBank
-    ld   hl,script
+    ld   hl,GiftPokemonScript
     jp   CallScript
-script:
+GiftPokemonScript:
     opentext
     giveegg TOGEPI, EGG_LEVEL
     givepoke ABRA, 10

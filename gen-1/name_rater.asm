@@ -4,7 +4,7 @@ include "ram/wram.asm"
 
 SECTION "NameRater", ROM0
 
-DEF POKEMON_INDEX EQU 0
+DEF POKEMON_INDEX EQU 0 ; 0 = first Pokemon in the party
 
 NameRater:
     xor  a
@@ -13,7 +13,7 @@ NameRater:
     ld   [wWhichPokemon],a
     ld   c,$01
     ld   hl,wPartySpecies
-    call AddNTimes
+    call AddNTimes ; hl += bc * a, bc = 1
     ld   a,[hl]
     ld   [wCurPartySpecies],a
     farjp DisplayNameRaterScreen

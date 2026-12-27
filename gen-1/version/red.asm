@@ -7,7 +7,6 @@ DEF ReloadMapData EQU $1b86
 DEF Bankswitch EQU $3620
 DEF YesNoChoice EQU $3636
 DEF FillMemory EQU $372a
-DEF JoypadLowSensitivity EQU $3879
 DEF Joypad EQU $0153
 DEF JoypadBank3 EQU $4082
 DEF AddNTimes EQU $3ad1

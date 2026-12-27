@@ -3,9 +3,7 @@ DEF _CRYSTAL EQU 1
 include "macros/def_banked.asm"
 
 DEF GetJoypad EQU $0984
-DEF Get2bbpViaHDMA EQU $0db3
 DEF LoadStandardFont EQU $0e3b
-DEF LoadFontsExtra EQU $0e49
 DEF ReturnToMapFromSubMenu EQU $21ed
 DEF OpenSRAM EQU $2f9d
 DEF CloseSRAM EQU $2fad
@@ -20,8 +18,6 @@ DEF CopyBoxmonToTempEnd EQU $688c
 DEFBanked FontExtra, $3e, $4000
 ; second instruction of _LoadFontsBattleExtra
 DEFBanked LoadFontsBattleExtra, $3e, $74fd
-
-DEF vTiles2TileA EQU $9600
 
 DEFBanked sBox10, $03, $afde
 

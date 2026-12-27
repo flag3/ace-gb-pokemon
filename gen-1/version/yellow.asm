@@ -6,7 +6,6 @@ DEF PlaceString EQU $1792
 DEF PlayDefaultMusic EQU $2194
 DEF ReloadMapData EQU $2ffd
 DEF YesNoChoice EQU $3610
-DEF JoypadLowSensitivity EQU $383f
 DEF Joypad EQU $01af
 DEF JoypadBank3 EQU $4082
 DEF AddNTimes EQU $3a95

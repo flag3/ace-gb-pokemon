@@ -1,9 +1,7 @@
 include "macros/def_banked.asm"
 
 DEF GetJoypad EQU $0934
-DEF Get2bbpViaHDMA EQU $0e5b
 DEF LoadStandardFont EQU $0d87
-DEF LoadFontsExtra EQU $0d95
 DEF CallScript EQU $26f5
 DEF OpenSRAM EQU $309d
 DEF CloseSRAM EQU $30ad
@@ -21,8 +19,6 @@ DEFBanked GiftSpearowOTName, $22, $6e4e
 ; second instruction of _LoadFontsBattleExtra
 DEFBanked LoadFontsBattleExtra, $3e, $4035
 DEFBanked FontExtra, $3e, $40f2
-
-DEF vTiles2TileA EQU $9600
 
 DEF wShadowOAM EQU $c300
 DEF wTilemap EQU $c3a0

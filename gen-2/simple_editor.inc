@@ -1,5 +1,6 @@
 ; Box names 1-9. Each $50 is a string terminator, executed as ld d,b
 ; or used as the operand of sbc a,$50.
+; ld a,a and sbc a,$50 only fill up the 8 characters.
 ;
 ; hl = selected address. d-pad: change the value, A: next address,
 ; B: previous address, SELECT: run the program, START: exit

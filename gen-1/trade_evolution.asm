@@ -8,7 +8,7 @@ SECTION "TradeEvolution", ROM0
 TradeEvolution:
     xor  a
     add  a,LINK_STATE_TRADING ; clears the zero flag
-.setLinkState
+.setLinkState:
     ld   [wLinkState],a
     ret  z ; second pass, wLinkState is back to 0
     call ItemUseEvoStone

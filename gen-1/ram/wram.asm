@@ -16,12 +16,11 @@ DEF wPartySpecies EQU $d124
 DEF wPokedexOwned EQU $d27b
 DEF wPokedexOwnedEnd EQU $d28e
 DEF wPokedexSeenEnd EQU $d2a1
-DEF wNumBagItems EQU $d2a1
 DEF wPlayerMoney EQU $d2cb
 DEF HS_CELADON_MANSION_EEVEE_GIFT EQU $d52d
 DEF wRAMWriterStart EQU $d5e9
 DEF wRAMWriterEntry EQU $d63c
 DEF wPlayerStarter EQU $d696
-DEF wBoxCount EQU $d9b2
 DEF wCompletedInGameTradeFlags EQU $d6b6
+DEF wBoxCount EQU $d9b2
 DEF wBoxMon1Nick EQU $de64

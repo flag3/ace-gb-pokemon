@@ -5,18 +5,18 @@ include "macros/code.asm"
 include "version/_current.asm"
 include "ram/wram.asm"
 
-SECTION "Screen", ROM0
+SECTION "NicknameACETool", ROM0
 
 DEF POKEMON_SPECIES EQU RATTATA
 DEF POKEMON_LEVEL   EQU 2
 DEF RET_OPCODE      EQU $c9
 
 load "", wramx[wRAMWriterStart]
-Screen:
+ShowMenu:
     lb   bc,9,7 ; height, width
     ld   hl,wTileMap + 20 * 3 + 5
     call TextBoxBorder
-    ld   de,Name
+    ld   de,MenuText
     ld   hl,wTileMap + 20 * 5 + 7
     call PlaceString
     ld   a,$05
@@ -31,18 +31,18 @@ Screen:
     ret  nz
     ld   a,[wCurrentMenuItem]
     and  a
-    jp   z,Obtain
+    jp   z,GetPokemon
     dec  a
-    jp   z,Clear
+    jp   z,ClearBox
     dec  a
-    jp   z,Exec
+    jp   z,RunBox
     ld   hl,HackableText
     jp   PrintText
-Obtain:
+GetPokemon:
     lb   bc,POKEMON_SPECIES,POKEMON_LEVEL
     jp   GivePokemon
-Clear:
-    ld   hl,ClearText
+ClearBox:
+    ld   hl,ClearBoxText
     call PrintText
     call YesNoChoice
     ld   a,[wCurrentMenuItem]
@@ -56,8 +56,8 @@ Clear:
     ld   a,RET_OPCODE
     ld   [wBoxMon1Nick],a
     ret
-Exec:
-    ld   hl,ExecText
+RunBox:
+    ld   hl,RunBoxText
     call PrintText
     call YesNoChoice
     ld   a,[wCurrentMenuItem]
@@ -66,12 +66,12 @@ Exec:
     ret
 
 load "text", wramx[$d3af]
-Name:
+MenuText:
     db   "にゅうしゅ<NEXT>しょきか<NEXT>じっこう<NEXT>ぜいじゃく@"
 ; Texts for PrintText start with the command $00
-ClearText:
+ClearBoxText:
     db   $00, "ボックスを　しょきかしますか？<DONE>"
-ExecText:
+RunBoxText:
     db   $00, "ボックスを　じっこうしますか？<DONE>"
 HackableText:
     db   $00, "ぜいじゃくだなー！<PROMPT>"

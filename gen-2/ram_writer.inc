@@ -1,3 +1,9 @@
+; hl = selected address. The top left number is the ROM/SRAM bank
+; up/down: 1 back/forward, left/right: $10 back/forward
+; hold B + d-pad: move by $100 times as much
+; hold A + d-pad: change the value instead (up/left: subtract, down/right: add)
+; hold SELECT + d-pad: change the bank
+; hold A, press SELECT: run the code at the selected address, START: exit
 Init:
     call SetDefaultBGPAndOBP
     call WaitBGMap
@@ -10,7 +16,7 @@ Init:
 
 Display:
     push hl
-    ld   de,-$0008
+    ld   de,-$0008 ; the first line is 8 above the selected address
     add  hl,de
     push hl
     pop  de
@@ -18,7 +24,7 @@ Display:
     ldh  a,[hROMBank]
     call OpenSRAM
     call PrintHex
-    ld   bc,$000c
+    ld   bc,$000c ; from the end of a line to the start of the next
 .loop:
     ld   a,'│'
     ld   [hl+],a
@@ -37,7 +43,7 @@ Display:
     cp   LOW(wTilemap + $0b + 20 * 18)
     jr   nz,.loop
     call CloseSRAM
-    ld   a,'▶'
+    ld   a,'▶' ; on the 9th line, the selected address
     ld   [wTilemap + $ab],a
     pop  hl
     ld   de,Display
@@ -47,17 +53,17 @@ Display:
     ldh  a,[hJoyPressed]
     ld   c,$01
     rlca
-    jr   c,StepForward
+    jr   c,StepForward ; down
     rlca
-    jr   c,StepBackward
+    jr   c,StepBackward ; up
     ld   c,$10
     rlca
-    jr   c,StepBackward
+    jr   c,StepBackward ; left
     rlca
-    jr   c,StepForward
+    jr   c,StepForward ; right
     ld   c,b ; no step, b is still 0
     rlca
-    jr   nc,StepForward
+    jr   nc,StepForward ; not START
     pop  hl
     pop  af
     rst  Bankswitch
