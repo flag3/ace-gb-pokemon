@@ -17,19 +17,21 @@ PrintHex:
     or   'A'
     ld   [hl+],a
     ret
-.negative:
+
+; Input handling, jumped to from RAMWriter.handleInput. bc = step
+StepBackward:
     xor  a
     sub  c
     ld   c,a
     dec  b
-.checkIfaButtonOrbButtonPressed:
+StepForward:
     ld   a,e
     rrca
     jr   nc,.aButtonNotPressed
     ld   a,[hl]
     add  a,c
     ld   [hl],a
-    jr   .display
+    jr   Display
 .aButtonNotPressed:
     rrca
     jr   nc,.bButtonNotPressed
@@ -37,7 +39,8 @@ PrintHex:
     ld   c,$00
 .bButtonNotPressed:
     add  hl,bc
-.display:
+
+Display:
     push hl
     ld   de,-$0008
     add  hl,de
@@ -69,6 +72,7 @@ PrintHex:
     ld   [wTileMap + $ab],a
     pop  hl
     jr   RAMWriter.handleInput
+
 RAMWriter:
     ASSERT @ == $d63c
     ld   hl,$d000
@@ -77,17 +81,17 @@ RAMWriter:
     ldh  a,[hJoyPressed]
     ld   bc,$0001
     rlca
-    jr   c,PrintHex.checkIfaButtonOrbButtonPressed
+    jr   c,StepForward
     rlca
-    jr   c,PrintHex.negative
+    jr   c,StepBackward
     ld   c,$10
     rlca
-    jr   c,PrintHex.negative
+    jr   c,StepBackward
     rlca
-    jr   c,PrintHex.checkIfaButtonOrbButtonPressed
+    jr   c,StepForward
     rlca
     ret  c
     rlca
-    call c,PrintHex.jumpToHL
-    jr   PrintHex.display
+    call c,Display.jumpToHL
+    jr   Display
     ASSERT @ == $d65d
