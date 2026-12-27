@@ -11,8 +11,8 @@ IF DEF(_CRYSTAL)
 ELSE
     dec  de
 ENDC
-    ld   a,FontExtraBank
     ld   a,a
+    ld   a,FontExtraBank
     rst  FarCall
     call LoadStandardFont
     db   $50
@@ -98,10 +98,9 @@ PrintB:
     db   $4e
     ld   a,$0f
     and  b
-    add  a,$90 ; $90-$9f -> tile of 0-9, A-F
-    and  a
-    daa
-    sub  a,$a0
+    adc  a,$f6 ; $00-$0f -> tile of 0-9, A-F (carry is 0 here)
+    and  $9f   ; 0-9: $96-$9f, A-F: $00-$05, carry = 0
+    sbc  a,$a0
     ld   [de],a
     ld   a,[hJoyPressed]
     ret
