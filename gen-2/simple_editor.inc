@@ -26,9 +26,9 @@ ENDC
 Direction:
     rrca
     adc  a,$48
+    ld   a,a
     rrca
     daa
-    ld   a,a
     sra  a
     db   $50
     sbc  a,$12
