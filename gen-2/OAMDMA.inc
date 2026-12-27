@@ -98,6 +98,7 @@ WRAM EncounterSpecificPokemon, EncounterSpecificPokemonAddr
     ld   [hl],30
     ret
 
+; In battle, choose the TM that runs the RAM writer, then QUIT (やめる) to run it
 WRAM RAMWriterInBattle, RAMWriterInBattleAddr
     ld   a,[wMenuSelection]
     cp   RAM_WRITER_ITEM
